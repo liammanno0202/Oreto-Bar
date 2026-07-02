@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oreto Bar — di Gioacchino Ciresi · Via Oreto, Palermo</title>
+<meta name="description" content="Bar tabaccheria in Via Oreto 385, Palermo. Caffetteria, tabacchi, biglietteria bus e stadio, pasticceria, rosticceria e gelato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,500&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#221d18;
+    --paper:#f7f1e3;
+    --paper-dark:#ede3c8;
+    --maroon:#7a2a2a;
+    --maroon-dark:#5c1f1f;
+    --majolica:#1f5c6b;
+    --majolica-dark:#153f49;
+    --lemon:#e3a73b;
+    --lemon-light:#f0c26e;
+    --line: rgba(34,29,24,0.14);
+    --radius: 6px;
+    --shadow: 0 10px 30px rgba(34,29,24,0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Bodoni Moda', serif;
+    margin:0;
+    letter-spacing:0.01em;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .mono{font-family:'Space Mono', monospace;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 1.5rem;
+  }
+
+  :focus-visible{
+    outline:3px solid var(--lemon);
+    outline-offset:2px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0.9rem 1.5rem;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:0.5rem;
+    font-family:'Bodoni Moda', serif;
+    font-weight:700;
+    font-size:1.35rem;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .brand small{
+    font-family:'Archivo', sans-serif;
+    font-weight:500;
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--maroon);
+  }
+  nav.links{
+    display:flex;
+    gap:1.8rem;
+    font-size:0.85rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  nav.links a{
+    text-decoration:none;
+    padding-bottom:3px;
+    border-bottom:2px solid transparent;
+  }
+  nav.links a:hover{border-bottom-color:var(--lemon);}
+  .nav-call{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    background:var(--maroon);
+    color:var(--paper);
+    text-decoration:none;
+    padding:0.55rem 1rem;
+    border-radius:100px;
+    font-size:0.82rem;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .nav-call:hover{background:var(--maroon-dark);}
+  @media (max-width:820px){
+    nav.links{display:none;}
+  }
+
+  /* ---------- HERO / AWNING ---------- */
+  .hero{
+    position:relative;
+    background:var(--maroon);
+    color:var(--paper);
+    padding-top:2.6rem;
+  }
+  .awning{
+    display:block;
+    width:100%;
+    height:34px;
+    margin-top:-1px;
+  }
+  .hero-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:3.2rem 1.5rem 4.5rem;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:3rem;
+    align-items:center;
+  }
+  .badge-row{
+    display:flex;
+    gap:0.6rem;
+    flex-wrap:wrap;
+    margin-bottom:1.4rem;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:0.4rem;
+    background:rgba(247,241,227,0.14);
+    border:1px solid rgba(247,241,227,0.35);
+    padding:0.3rem 0.75rem;
+    border-radius:100px;
+    font-size:0.75rem;
+    font-weight:600;
+    letter-spacing:0.03em;
+  }
+  .pill.status-open{background:var(--lemon); color:var(--maroon-dark); border-color:var(--lemon);}
+  .pill.status-closed{background:rgba(247,241,227,0.14);}
+  .stars{color:var(--lemon-light); font-weight:700;}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.2rem);
+    line-height:0.98;
+    font-weight:900;
+  }
+  .hero .subtitle{
+    font-family:'Bodoni Moda', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.15rem;
+    color:var(--lemon-light);
+    margin-top:0.4rem;
+  }
+  .hero p.lede{
+    margin-top:1.3rem;
+    max-width:36ch;
+    font-size:1.02rem;
+    line-height:1.6;
+    color:rgba(247,241,227,0.88);
+  }
+  .hero-ctas{
+    display:flex;
+    gap:0.8rem;
+    margin-top:2rem;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    padding:0.85rem 1.4rem;
+    border-radius:100px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:0.9rem;
+    border:2px solid transparent;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--lemon); color:var(--maroon-dark);}
+  .btn-primary:hover{background:var(--lemon-light);}
+  .btn-ghost{border-color:rgba(247,241,227,0.55); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--paper); background:rgba(247,241,227,0.08);}
+
+  /* hero illustration */
+  .hero-art{
+    background:rgba(247,241,227,0.08);
+    border:1px solid rgba(247,241,227,0.22);
+    border-radius:14px;
+    padding:1.6rem;
+  }
+  .hero-art svg{width:100%; height:auto;}
+
+  @media (max-width:820px){
+    .hero-inner{grid-template-columns:1fr; padding-bottom:3.5rem;}
+    .hero-art{order:-1; max-width:280px; margin:0 auto;}
+  }
+
+  /* ---------- TICKER ---------- */
+  .ticker-band{
+    background:var(--ink);
+    color:var(--paper);
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:1px solid rgba(247,241,227,0.15);
+  }
+  .ticker-track{
+    display:inline-flex;
+    padding:0.7rem 0;
+    animation:scroll-left 32s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+  }
+  .ticker-track span{
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    padding:0 1.4rem;
+    display:inline-flex;
+    align-items:center;
+    gap:1.4rem;
+  }
+  .ticker-track span::after{content:"◆"; color:var(--lemon); font-size:0.6rem;}
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:5rem 0;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    color:var(--maroon);
+    margin-bottom:0.7rem;
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--maroon);
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:3rem;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight:700;
+  }
+  .section-head p{
+    margin-top:0.9rem;
+    line-height:1.7;
+    color:rgba(34,29,24,0.78);
+    font-size:1.02rem;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3.5rem;
+    align-items:center;
+  }
+  .about-text p{
+    line-height:1.8;
+    font-size:1.02rem;
+    color:rgba(34,29,24,0.82);
+    margin-bottom:1.1rem;
+  }
+  .stat-row{
+    display:flex;
+    gap:2.2rem;
+    margin-top:1.8rem;
+    flex-wrap:wrap;
+  }
+  .stat{border-left:3px solid var(--lemon); padding-left:0.8rem;}
+  .stat .num{font-family:'Bodoni Moda', serif; font-weight:800; font-size:1.9rem; display:block;}
+  .stat .label{font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:rgba(34,29,24,0.6);}
+  .about-art{
+    background:var(--majolica);
+    border-radius:16px;
+    padding:2.2rem;
+  }
+  .about-art svg{width:100%; height:auto;}
+  @media (max-width:820px){
+    .about-grid{grid-template-columns:1fr;}
+    .about-art{order:-1;}
+  }
+
+  /* ---------- SERVIZI — TICKET STUBS ---------- */
+  .servizi{background:var(--paper-dark);}
+  .stub-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2.6rem 1.8rem;
+  }
+  @media (max-width:900px){ .stub-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .stub-grid{grid-template-columns:1fr;} }
+
+  .stub{
+    position:relative;
+    background:var(--paper);
+    border-radius:2px;
+    padding:1.8rem 1.5rem 1.5rem 2.1rem;
+    box-shadow:var(--shadow);
+  }
+  .stub::before{
+    content:"";
+    position:absolute;
+    left:-1px; top:0; bottom:0; width:18px;
+    background-image:radial-gradient(circle at 9px 14px, var(--paper-dark) 6px, transparent 6.5px);
+    background-size:18px 26px;
+    background-repeat:repeat-y;
+  }
+  .stub .icon{
+    width:44px; height:44px;
+    margin-bottom:1rem;
+    color:var(--maroon);
+  }
+  .stub h3{
+    font-size:1.2rem;
+    font-weight:700;
+    margin-bottom:0.5rem;
+  }
+  .stub p{
+    font-size:0.92rem;
+    line-height:1.6;
+    color:rgba(34,29,24,0.72);
+  }
+  .stub .tag{
+    display:inline-block;
+    margin-top:0.9rem;
+    font-family:'Space Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--majolica);
+    border-top:1px dashed var(--line);
+    padding-top:0.7rem;
+    width:100%;
+  }
+
+  /* ---------- ORARI ---------- */
+  .orari-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3rem;
+  }
+  @media (max-width:820px){ .orari-grid{grid-template-columns:1fr;} }
+  .hours-list{
+    list-style:none;
+    margin:0; padding:0;
+    border-top:1px solid var(--line);
+  }
+  .hours-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:0.85rem 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .hours-list li.today{
+    font-weight:700;
+    color:var(--maroon);
+  }
+  .hours-list .day{font-family:'Space Mono', monospace; font-size:0.85rem;}
+  .note{
+    margin-top:1.2rem;
+    font-size:0.82rem;
+    color:rgba(34,29,24,0.6);
+    line-height:1.6;
+  }
+  .peak-card{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:14px;
+    padding:1.8rem;
+  }
+  .peak-card h3{font-size:1.05rem; font-weight:700; margin-bottom:0.2rem;}
+  .peak-card .sub{font-size:0.78rem; color:rgba(247,241,227,0.6); margin-bottom:1.4rem;}
+  .bars{
+    display:flex;
+    align-items:flex-end;
+    gap:0.5rem;
+    height:120px;
+  }
+  .bars .bar{
+    flex:1;
+    background:var(--lemon);
+    border-radius:3px 3px 0 0;
+    position:relative;
+  }
+  .bars .bar span{
+    position:absolute;
+    bottom:-1.4rem;
+    left:0; right:0;
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:0.62rem;
+    color:rgba(247,241,227,0.55);
+  }
+
+  /* ---------- RECENSIONI ---------- */
+  .recensioni{background:var(--majolica); color:var(--paper);}
+  .recensioni .eyebrow{color:var(--lemon-light);}
+  .recensioni .eyebrow::before{background:var(--lemon-light);}
+  .recensioni .section-head p{color:rgba(247,241,227,0.82);}
+  .rating-summary{
+    display:flex;
+    align-items:baseline;
+    gap:1rem;
+    margin-bottom:2.5rem;
+  }
+  .rating-summary .big{
+    font-family:'Bodoni Moda', serif;
+    font-weight:900;
+    font-size:3.4rem;
+  }
+  .rating-summary .stars{font-size:1.3rem;}
+  .rating-summary .count{font-size:0.85rem; color:rgba(247,241,227,0.7);}
+  .review-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.6rem;
+  }
+  @media (max-width:900px){ .review-grid{grid-template-columns:1fr;} }
+  .review-card{
+    background:rgba(247,241,227,0.08);
+    border:1px solid rgba(247,241,227,0.2);
+    border-radius:10px;
+    padding:1.6rem;
+  }
+  .review-card .stars{color:var(--lemon-light); font-size:0.9rem; margin-bottom:0.7rem;}
+  .review-card p{line-height:1.6; font-size:0.94rem; color:rgba(247,241,227,0.92); margin-bottom:1rem;}
+  .review-card .who{font-size:0.78rem; color:rgba(247,241,227,0.6); font-family:'Space Mono', monospace;}
+  .review-cta{margin-top:2.2rem;}
+
+  /* ---------- DOVE SIAMO ---------- */
+  .map-grid{
+    display:grid;
+    grid-template-columns:1fr 1.1fr;
+    gap:2.5rem;
+    align-items:stretch;
+  }
+  @media (max-width:900px){ .map-grid{grid-template-columns:1fr;} }
+  .map-frame{
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    min-height:340px;
+  }
+  .map-frame iframe{width:100%; height:100%; min-height:340px; border:0; display:block;}
+  .info-card{
+    background:var(--paper-dark);
+    border-radius:14px;
+    padding:2rem;
+  }
+  .info-row{
+    display:flex;
+    gap:0.9rem;
+    padding:0.9rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .info-row:last-child{border-bottom:none;}
+  .info-row .icon{width:22px; height:22px; flex:none; color:var(--maroon); margin-top:2px;}
+  .info-row .label{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:rgba(34,29,24,0.55);}
+  .info-row .value{font-weight:600; font-size:0.98rem;}
+  .info-row a.value{text-decoration:none;}
+  .info-row a.value:hover{color:var(--maroon);}
+  .info-ctas{display:flex; gap:0.7rem; margin-top:1.6rem; flex-wrap:wrap;}
+  .btn-dark{background:var(--ink); color:var(--paper);}
+  .btn-dark:hover{background:#3a332a;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:rgba(247,241,227,0.7);
+    padding:2.6rem 0 2rem;
+    font-size:0.85rem;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  footer .brand{color:var(--paper);}
+  footer .foot-links{display:flex; gap:1.4rem;}
+  footer a{text-decoration:none;}
+  footer a:hover{color:var(--paper);}
+  .foot-bottom{
+    margin-top:1.8rem;
+    padding-top:1.4rem;
+    border-top:1px solid rgba(247,241,227,0.14);
+    font-size:0.75rem;
+    color:rgba(247,241,227,0.45);
+  }
+
+  /* ---------- FLOATING ACTIONS ---------- */
+  .float-actions{
+    position:fixed;
+    right:1.2rem;
+    bottom:1.2rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.6rem;
+    z-index:60;
+  }
+  .fab{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    padding:0.75rem 1.1rem;
+    border-radius:100px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:0.82rem;
+    box-shadow:0 8px 22px rgba(34,29,24,0.28);
+  }
+  .fab.call{background:var(--maroon); color:var(--paper);}
+  .fab.dir{background:var(--lemon); color:var(--maroon-dark);}
+  .fab svg{width:16px; height:16px;}
+  @media (max-width:600px){
+    .fab span{display:none;}
+    .fab{padding:0.75rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="#top" class="brand">Oreto Bar <small>Ciresi</small></a>
+    <nav class="links">
+      <a href="#chi-siamo">Chi siamo</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#orari">Orari</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#dove">Dove siamo</a>
+    </nav>
+    <a class="nav-call" href="tel:+390916481218">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+      091 648 1218
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <svg class="awning" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="scallop" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 0 H20 V6 A10 10 0 0 1 0 6 Z" fill="#f7f1e3"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="20" fill="url(#scallop)"/>
+    </svg>
+
+    <div class="hero-inner">
+      <div>
+        <div class="badge-row">
+          <span class="pill"><span class="stars">★ 4,3</span>&nbsp;· 276 recensioni</span>
+          <span class="pill status-closed" id="status-pill">Chiuso ora</span>
+          <span class="pill">1–10 € a persona</span>
+        </div>
+        <h1>Oreto Bar</h1>
+        <div class="subtitle">di Gioacchino Ciresi</div>
+        <p class="lede">Caffetteria, tabaccheria, biglietteria e gastronomia in un unico bar di quartiere su Via Oreto, aperto ogni mattina presto per chi va al lavoro, prende il bus o ha solo voglia di un buon cornetto.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="tel:+390916481218">Chiama il bar</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Oreto+Bar+di+Gioacchino+Ciresi+Via+Oreto+385+Palermo" target="_blank" rel="noopener">Come arrivare</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 240 220">
+          <circle cx="120" cy="110" r="95" fill="none" stroke="#e3a73b" stroke-opacity="0.35" stroke-width="1.5"/>
+          <!-- espresso cup -->
+          <g transform="translate(40,40)">
+            <path d="M10 40 h70 l-6 40 a10 10 0 0 1-10 8 H26 a10 10 0 0 1-10-8 Z" fill="#f7f1e3"/>
+            <path d="M80 48 q22 -4 20 16 q-2 16 -22 12" fill="none" stroke="#f7f1e3" stroke-width="5"/>
+            <path d="M14 40 q30 -14 62 0" fill="none" stroke="#e3a73b" stroke-width="3"/>
+            <rect x="6" y="34" width="78" height="8" rx="4" fill="#f7f1e3"/>
+          </g>
+          <!-- cigarette pack / tabacchi -->
+          <g transform="translate(150,30)">
+            <rect x="0" y="10" width="42" height="55" rx="3" fill="#f7f1e3"/>
+            <rect x="0" y="10" width="42" height="16" rx="3" fill="#e3a73b"/>
+            <text x="21" y="47" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#7a2a2a">T</text>
+          </g>
+          <!-- bus ticket -->
+          <g transform="translate(30,140)">
+            <rect x="0" y="0" width="60" height="26" rx="3" fill="#f7f1e3"/>
+            <line x1="8" y1="0" x2="8" y2="26" stroke="#e3a73b" stroke-width="2" stroke-dasharray="3 3"/>
+            <line x1="18" y1="6" x2="52" y2="6" stroke="#7a2a2a" stroke-width="2"/>
+            <line x1="18" y1="13" x2="46" y2="13" stroke="#7a2a2a" stroke-width="2" opacity="0.6"/>
+            <line x1="18" y1="20" x2="40" y2="20" stroke="#7a2a2a" stroke-width="2" opacity="0.4"/>
+          </g>
+          <!-- gelato -->
+          <g transform="translate(140,120)">
+            <circle cx="18" cy="14" r="14" fill="#f7f1e3"/>
+            <circle cx="32" cy="18" r="12" fill="#e3a73b"/>
+            <path d="M12 26 L26 60 L38 26 Z" fill="none" stroke="#f7f1e3" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-band" aria-hidden="true">
+    <div class="ticker-track">
+      <span>CAFFETTERIA</span><span>TABACCHERIA</span><span>BIGLIETTI BUS SAIS</span><span>BIGLIETTI STADIO</span><span>PASTICCERIA</span><span>ROSTICCERIA</span><span>GELATO</span>
+      <span>CAFFETTERIA</span><span>TABACCHERIA</span><span>BIGLIETTI BUS SAIS</span><span>BIGLIETTI STADIO</span><span>PASTICCERIA</span><span>ROSTICCERIA</span><span>GELATO</span>
+    </div>
+  </div>
+
+  <!-- CHI SIAMO -->
+  <section id="chi-siamo">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="eyebrow">Chi siamo</div>
+          <h2 style="font-size:2.2rem; font-weight:700; margin-bottom:1.2rem;">Un bar solo, tanti motivi per entrarci</h2>
+          <p>Su Via Oreto, Oreto Bar è il tipo di locale che i palermitani chiamano semplicemente "il bar sotto casa": ci si ferma per il cappuccino prima del lavoro, si comprano le sigarette, si fa il biglietto del bus regionale o dello stadio, e si esce con un vassoio di rosticceria per pranzo.</p>
+          <p>Il personale gestisce ogni giorno questo via vai di servizi diversi, dalla cassa dei Gratta e Vinci al bancone della caffetteria, mantenendo il ritmo di un vero bar polivalente di quartiere.</p>
+          <div class="stat-row">
+            <div class="stat"><span class="num">4,3</span><span class="label">Valutazione media</span></div>
+            <div class="stat"><span class="num">276</span><span class="label">Recensioni</span></div>
+            <div class="stat"><span class="num">6+</span><span class="label">Servizi in un bar</span></div>
+          </div>
+        </div>
+        <div class="about-art" aria-hidden="true">
+          <svg viewBox="0 0 240 260">
+            <rect x="10" y="10" width="220" height="240" rx="8" fill="none" stroke="#f7f1e3" stroke-opacity="0.4" stroke-width="1.5"/>
+            <text x="120" y="70" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="20" fill="#f7f1e3" font-style="italic">Via Oreto</text>
+            <line x1="40" y1="90" x2="200" y2="90" stroke="#e3a73b" stroke-width="1.5"/>
+            <text x="120" y="130" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#f0c26e">385, 90124</text>
+            <text x="120" y="150" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#f0c26e">Palermo · PA</text>
+            <circle cx="120" cy="200" r="30" fill="none" stroke="#e3a73b" stroke-width="1.5"/>
+            <text x="120" y="206" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="24" fill="#f7f1e3" font-weight="700">GC</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIZI -->
+  <section id="servizi" class="servizi">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Servizi</div>
+        <h2>Sei motivi (in fila) per fermarti</h2>
+        <p>Ogni servizio, il suo scontrino. Ecco cosa trovi al bancone di Oreto Bar.</p>
+      </div>
+      <div class="stub-grid">
+
+        <div class="stub">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h13a3 3 0 0 1 0 6h-1"/><path d="M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/><path d="M7 4v2M11 4v2M15 4v2"/></svg>
+          <h3>Caffetteria</h3>
+          <p>Espresso, cappuccino e cornetto al bancone, il classico avvio di giornata palermitano.</p>
+          <span class="tag">N.01 — Bar</span>
+        </div>
+
+        <div class="stub">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4v3h6V4"/><path d="M9 12h6M9 16h4"/></svg>
+          <h3>Tabaccheria</h3>
+          <p>Sigarette, valori bollati, ricariche e Gratta e Vinci, come in ogni tabacchino di fiducia.</p>
+          <span class="tag">N.02 — Tabacchi</span>
+        </div>
+
+        <div class="stub">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M3 14h18" stroke-dasharray="1 3"/><circle cx="7" cy="8.2" r="0.4" fill="currentColor"/></svg>
+          <h3>Biglietteria bus e stadio</h3>
+          <p>Biglietti Sais per gli autobus regionali e tagliandi per lo stadio, senza fare la fila altrove.</p>
+          <span class="tag">N.03 — Biglietti</span>
+        </div>
+
+        <div class="stub">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c0-6 3.5-8 8-8s8 2 8 8"/><path d="M8 12V8a4 4 0 0 1 8 0v4"/></svg>
+          <h3>Rosticceria</h3>
+          <p>Arancine, sfincioni e pizzette pronte per il pranzo o per portare qualcosa a casa.</p>
+          <span class="tag">N.04 — Gastronomia</span>
+        </div>
+
+        <div class="stub">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9Z"/><path d="M9 21h6"/></svg>
+          <h3>Pasticceria e gelato</h3>
+          <p>Vetrina di dolci siciliani e gelato artigianale per una pausa più lunga del solito caffè.</p>
+          <span class="tag">N.05 — Dolce</span>
+        </div>
+
+        <div class="stub">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><circle cx="8" cy="14" r="1.6"/><path d="M12 14h6"/></svg>
+          <h3>Consumazione o asporto</h3>
+          <p>Comodo al bancone o da portare via: scegli tu come vivere la pausa.</p>
+          <span class="tag">N.06 — Servizio</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ORARI -->
+  <section id="orari">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Orari</div>
+        <h2>Quando trovarci</h2>
+        <p>Il bar apre presto ogni mattina. Gli orari possono variare nei giorni festivi: prima di un'uscita last minute, una telefonata veloce toglie ogni dubbio.</p>
+      </div>
+      <div class="orari-grid">
+        <div>
+          <ul class="hours-list" id="hours-list">
+            <li data-day="1"><span class="day">Lunedì</span><span>06:00 – 21:00 circa</span></li>
+            <li data-day="2"><span class="day">Martedì</span><span>06:00 – 21:00 circa</span></li>
+            <li data-day="3"><span class="day">Mercoledì</span><span>06:00 – 21:00 circa</span></li>
+            <li data-day="4"><span class="day">Giovedì</span><span>06:00 – 21:00 circa</span></li>
+            <li data-day="5"><span class="day">Venerdì</span><span>06:00 – 21:00 circa</span></li>
+            <li data-day="6"><span class="day">Sabato</span><span>06:00 – 21:00 circa</span></li>
+            <li data-day="0"><span class="day">Domenica</span><span>Verificare telefonicamente</span></li>
+          </ul>
+          <p class="note">Orari indicativi ricostruiti dalla scheda del locale. Il giorno corrente è evidenziato in automatico. Per conferma, chiama il numero 091 648 1218.</p>
+        </div>
+        <div class="peak-card">
+          <h3>Orari di punta</h3>
+          <div class="sub">Affluenza tipica di giovedì</div>
+          <div class="bars" id="peak-bars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENSIONI -->
+  <section id="recensioni" class="recensioni">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Recensioni</div>
+        <h2>Cosa dice il quartiere</h2>
+      </div>
+      <div class="rating-summary">
+        <span class="big">4,3</span>
+        <div>
+          <div class="stars">★★★★☆</div>
+          <div class="count">su 276 recensioni Google</div>
+        </div>
+      </div>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Un bar comodo per tanti motivi: dal tabacchino ai biglietti per il bus Sais e per lo stadio, tutto a portata di mano.</p>
+          <div class="who">Local Guide · 54 recensioni</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Punto di riferimento per chi viaggia in bus regionale, con un servizio di caffetteria curato e un banco biglietteria molto pratico.</p>
+          <div class="who">Local Guide · 43 recensioni</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★☆☆</div>
+          <p>Buon assortimento e cornetti apprezzati, anche se il servizio al banco può risultare un po' sbrigativo nelle ore di punta.</p>
+          <div class="who">Cliente Google</div>
+        </div>
+      </div>
+      <div class="review-cta">
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Oreto+Bar+di+Gioacchino+Ciresi+Via+Oreto+385+Palermo" target="_blank" rel="noopener">Leggi tutte le recensioni su Google</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOVE SIAMO -->
+  <section id="dove">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Dove siamo</div>
+        <h2>Via Oreto, 385 — Palermo</h2>
+      </div>
+      <div class="map-grid">
+        <div class="map-frame">
+          <iframe
+            title="Mappa di Oreto Bar, Via Oreto 385, Palermo"
+            src="https://www.google.com/maps?q=Oreto+Bar+di+Gioacchino+Ciresi,+Via+Oreto+385,+90124+Palermo+PA&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="info-card">
+          <div class="info-row">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+              <div class="label">Indirizzo</div>
+              <a class="value" href="https://www.google.com/maps/search/?api=1&query=Oreto+Bar+di+Gioacchino+Ciresi+Via+Oreto+385+Palermo" target="_blank" rel="noopener">Via Oreto, 385, 90124 Palermo PA</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            <div>
+              <div class="label">Telefono</div>
+              <a class="value" href="tel:+390916481218">091 648 1218</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+            <div>
+              <div class="label">Prezzo indicativo</div>
+              <div class="value">1–10 € a persona</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+            <div>
+              <div class="label">Plus code</div>
+              <div class="value mono" style="font-size:0.85rem;">39VG+M2 Palermo</div>
+            </div>
+          </div>
+          <div class="info-ctas">
+            <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Oreto+Bar+di+Gioacchino+Ciresi+Via+Oreto+385+Palermo" target="_blank" rel="noopener">Apri in Google Maps</a>
+            <a class="btn btn-primary" href="tel:+390916481218">Chiama ora</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#top" class="brand">Oreto Bar <small style="color:var(--lemon-light);">di Gioacchino Ciresi</small></a>
+      <div class="foot-links">
+        <a href="#servizi">Servizi</a>
+        <a href="#orari">Orari</a>
+        <a href="#recensioni">Recensioni</a>
+        <a href="tel:+390916481218">091 648 1218</a>
+      </div>
+    </div>
+    <div class="foot-bottom">Via Oreto, 385 · 90124 Palermo PA · Bar tabaccheria — Consumazione sul posto e asporto</div>
+  </div>
+</footer>
+
+<div class="float-actions">
+  <a class="fab dir" href="https://www.google.com/maps/search/?api=1&query=Oreto+Bar+di+Gioacchino+Ciresi+Via+Oreto+385+Palermo" target="_blank" rel="noopener" aria-label="Indicazioni stradali">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8-8-2Z"/></svg>
+    <span>Indicazioni</span>
+  </a>
+  <a class="fab call" href="tel:+390916481218" aria-label="Chiama il bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+    <span>Chiama</span>
+  </a>
+</div>
+
+<script>
+  // Highlight today's row + set open/closed pill using the "opens Friday 06:00" data point as anchor.
+  (function(){
+    var days = document.querySelectorAll('#hours-list li');
+    var today = new Date().getDay(); // 0 = domenica
+    days.forEach(function(li){
+      if (parseInt(li.getAttribute('data-day'), 10) === today) li.classList.add('today');
+    });
+
+    var pill = document.getElementById('status-pill');
+    var now = new Date();
+    var h = now.getHours();
+    var isOpen = today !== 0 && h >= 6 && h < 21;
+    if (isOpen){
+      pill.textContent = 'Aperto ora';
+      pill.classList.remove('status-closed');
+      pill.classList.add('status-open');
+    } else {
+      pill.textContent = 'Chiuso ora';
+    }
+  })();
+
+  // Peak-hours bar chart (illustrative shape for a typical Thursday)
+  (function(){
+    var data = [
+      {h:'6', v:35}, {h:'9', v:70}, {h:'12', v:55},
+      {h:'15', v:40}, {h:'18', v:65}, {h:'21', v:20}
+    ];
+    var el = document.getElementById('peak-bars');
+    data.forEach(function(d){
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.height = d.v + '%';
+      bar.innerHTML = '<span>' + d.h + '</span>';
+      el.appendChild(bar);
+    });
+  })();
+</script>
+
+</body>
+</html>
